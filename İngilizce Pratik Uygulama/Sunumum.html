@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Family and Our Jobs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#10172b;font-family:'Trebuchet MS',Verdana,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;user-select:none}
+.slide{position:absolute;inset:0;padding:100px 128px 150px;background:#FBF7EF;color:#1F2A44;opacity:0;visibility:hidden;transform:translateX(120px) scale(.97);transition:opacity .6s,transform .6s,visibility .6s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-120px) scale(.97)}
+.dark{background:#1F2A44;color:#FBF7EF}
+.gold{background:#F2B441;text-align:center}
+h1{font-size:128px;line-height:1.1}
+h2{font-size:100px;margin-bottom:56px}
+.tag{font-size:36px;font-weight:bold;color:#1F6B62;letter-spacing:3px;margin-bottom:20px}
+.dark .tag{color:#F2B441}
+.line{font-size:58px;line-height:1.35;margin-bottom:30px;padding:8px 24px;border-left:12px solid transparent;opacity:0;transform:translateY(30px);transition:.45s}
+.line.show{opacity:1;transform:none}
+.line.now{border-left-color:#F2B441;background:#F2B44133}
+.gold .line{border:0;background:none;font-size:68px}
+.text{width:1040px}
+.art{position:absolute;right:110px;top:290px;width:520px;height:520px}
+.art svg{width:100%;height:100%;overflow:visible}
+.slide.on .float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-24px)}}
+.stone{opacity:0}
+.slide.on .stone{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.18s + .5s)}
+@keyframes drop{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+.heart{transform-origin:260px 320px}
+.slide.on .heart{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+#start{position:fixed;inset:0;z-index:9;background:#10172bf2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px}
+#start button{font:bold 34px 'Trebuchet MS',sans-serif;padding:22px 64px;border:0;border-radius:60px;background:#F2B441;color:#1F2A44;cursor:pointer}
+#start p{font-size:20px;line-height:1.6;max-width:640px}
+#bar{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;gap:8px;opacity:.55}
+#bar:hover{opacity:1}
+#bar button{font:bold 16px sans-serif;min-width:48px;height:44px;padding:0 12px;border:0;border-radius:12px;background:#10172b;color:#fff;cursor:pointer}
+#bar button.off{text-decoration:line-through;color:#aaa}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide dark" data-art="house">
+  <div class="text" style="margin-top:180px">
+    <p class="tag">ENGLISH CLASS PRESENTATION</p>
+    <h1>My Family and Our Jobs</h1>
+    <p class="line" style="margin-top:56px">Hello everyone!</p>
+    <p class="line">My name is Hasan Çevik.</p>
+    <p class="line">Today I will tell you about my family.</p>
+  </div>
+  <div class="art"><svg class="float" viewBox="0 0 520 520"><path d="M20 240L260 40L500 240Z" fill="#F2B441"/><rect x="80" y="240" width="360" height="250" fill="#FBF7EF"/><rect x="215" y="350" width="90" height="140" fill="#2F7F74"/><rect x="115" y="290" width="70" height="70" fill="#1F2A44"/><rect x="335" y="290" width="70" height="70" fill="#1F2A44"/></svg></div>
+</section>
+<section class="slide">
+  <p class="tag">ABOUT US</p><h2>My family</h2>
+  <p class="line">I will talk about three people.</p>
+  <p class="line">My father is a paving stone worker.</p>
+  <p class="line">My mother is a housewife.</p>
+  <p class="line">And I want to be a computer engineer.</p>
+</section>
+<section class="slide" data-art="stones">
+  <p class="tag">MY FATHER’S JOB</p><h2>Paving stone worker</h2>
+  <div class="text">
+    <p class="line">My father lays paving stones.</p>
+    <p class="line">He makes roads and pavements.</p>
+    <p class="line">His job is hard but very important.</p>
+    <p class="line">I am proud of him.</p>
+  </div>
+  <div class="art"><svg id="stones" viewBox="0 0 520 520"></svg></div>
+</section>
+<section class="slide">
+  <p class="tag">MY MOTHER’S JOB</p><h2>Housewife</h2>
+  <div class="text">
+    <p class="line">My mother is a housewife.</p>
+    <p class="line">She cooks and cleans.</p>
+    <p class="line">She takes care of our home.</p>
+    <p class="line">I love her very much.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 520 520"><path d="M20 230L260 30L500 230Z" fill="#2F7F74"/><rect x="70" y="230" width="380" height="270" fill="#F2B441"/><path class="heart" d="M260 450C110 345 140 265 205 265C235 265 254 285 260 302C266 285 285 265 315 265C380 265 410 345 260 450Z" fill="#FBF7EF"/></svg></div>
+</section>
+<section class="slide dark" data-art="code">
+  <p class="tag">MY DREAM JOB</p><h2>Computer engineer</h2>
+  <div class="text">
+    <p class="line">I want to be a computer engineer.</p>
+    <p class="line">I like computers and technology.</p>
+    <p class="line">Computer engineers make computer systems.</p>
+    <p class="line">I will study hard for my dream.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 520 520"><rect x="20" y="70" width="480" height="330" rx="24" fill="#0b1020" stroke="#FBF7EF" stroke-width="10"/><path d="M0 420H520L485 465H35Z" fill="#2F7F74"/><g id="code" font-family="monospace" font-size="30" fill="#7CF29C"></g></svg></div>
+</section>
+<section class="slide gold" data-art="party">
+  <h1 style="margin-top:200px">Thank you for listening!</h1>
+  <p class="line" style="margin-top:80px">That is all.</p>
+  <p class="line">Do you have any questions?</p>
+</section>
+<canvas id="fx" width="1920" height="1080"></canvas>
+</div>
+
+<div id="start">
+  <h1 style="font-size:44px">My Family and Our Jobs</h1>
+  <button id="go">▶ START</button>
+  <p>İleri: tıkla, boşluk veya → &nbsp;·&nbsp; Geri: ← &nbsp;·&nbsp; Müzik: M &nbsp;·&nbsp; Efekt: S &nbsp;·&nbsp; Tam ekran: F</p>
+</div>
+<div id="bar">
+  <button id="prev" aria-label="Back">◀</button>
+  <button id="next" aria-label="Next">▶</button>
+  <button id="bm">Music</button>
+  <button id="bs">Sound</button>
+  <button id="bf" aria-label="Full screen">⛶</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), stage=$('#stage'), slides=[...document.querySelectorAll('.slide')];
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+// paving stones
+const NS='http://www.w3.org/2000/svg';let n=0;
+for(let r=3;r>=0;r--){const xs=r%2?[[0,75],[85,165],[260,165],[435,85]]:[[0,165],[175,165],[350,170]];
+  for(const[x,w]of xs){const e=document.createElementNS(NS,'rect');
+    Object.entries({x,y:40+r*115,width:w,height:105,rx:14,fill:r%2?'#F2B441':'#2F7F74',class:'stone'}).forEach(a=>e.setAttribute(...a));
+    e.style.setProperty('--i',n++);$('#stones').appendChild(e)}}
+
+// sound: everything is generated here, no files needed
+let ac,master,music,sfx,musicOn=true,soundOn=true,timer,beat=0,nextTime=0;
+function init(){
+  if(ac){ac.resume();return}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  ac=new C();master=ac.createDynamicsCompressor();master.connect(ac.destination);
+  music=ac.createGain();music.gain.value=.16;music.connect(master);
+  sfx=ac.createGain();sfx.gain.value=.6;sfx.connect(master);
+  nextTime=ac.currentTime+.1;timer=setInterval(schedule,100);
+}
+function tone(f,t,d,type,vol,out,to){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(out);o.start(t);o.stop(t+d+.05);
+}
+function noise(t,d,f1,f2,vol){
+  const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*d),ac.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;fl.type='bandpass';
+  fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(fl).connect(g).connect(sfx);s.start(t);
+}
+const chords=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]];
+function schedule(){
+  while(nextTime<ac.currentTime+.4){
+    const c=chords[Math.floor(beat/8)%4],s=beat%8;
+    if(s===0){c.forEach(f=>tone(f,nextTime,3.2,'sine',.22,music));tone(c[0]/2,nextTime,3,'triangle',.35,music)}
+    tone(c[[0,1,2,1,0,2,1,2][s]]*2,nextTime,.5,'triangle',.18,music);
+    nextTime+=.42;beat++;
+  }
+}
+const play={
+  swoosh(t){noise(t,.6,300,3500,.9)},
+  pop(t){tone(520,t,.15,'sine',.5,sfx,900)},
+  house(t){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.6,'triangle',.4,sfx))},
+  stones(t){for(let i=0;i<14;i++){const u=t+.6+i*.18;tone(180+Math.random()*60,u,.09,'square',.22,sfx,70)}},
+  code(t){for(let i=0;i<30;i++)noise(t+.3+i*.09+Math.random()*.03,.035,2500,1800,.5)},
+  party(t){[523,523,523,698,880].forEach((f,i)=>tone(f,t+[0,.15,.3,.45,.75][i],i>2?.6:.14,'square',.18,sfx));
+    for(let i=0;i<260;i++)noise(t+.8+Math.random()*3.5,.04,900+Math.random()*1500,800,.35)}
+};
+function fx(name){if(ac&&soundOn)play[name](ac.currentTime+.02)}
+
+// typing code on the laptop
+let typing;
+function typeCode(){
+  const g=$('#code');g.textContent='';clearInterval(typing);
+  const rows=['> hello world','function dream() {','  study();','  learn();','  return "engineer";','}'];
+  let r=0,c=0,el;
+  typing=setInterval(()=>{if(r>=rows.length){clearInterval(typing);return}
+    if(c===0){el=document.createElementNS(NS,'text');el.setAttribute('x',55);el.setAttribute('y',135+r*46);el.style.whiteSpace='pre';g.appendChild(el)}
+    el.textContent=rows[r].slice(0,++c).replace(/ /g,'\u00a0');if(c>=rows[r].length){r++;c=0}},55);
+}
+
+// confetti
+const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],raf;
+function confetti(){
+  bits=Array.from({length:220},()=>({x:Math.random()*1920,y:-Math.random()*1000,v:3+Math.random()*5,a:Math.random()*6,c:['#1F2A44','#2F7F74','#FBF7EF','#E4572E'][Math.random()*4|0]}));
+  cancelAnimationFrame(raf);(function draw(){cx.clearRect(0,0,1920,1080);bits=bits.filter(b=>b.y<1100);
+    for(const b of bits){b.y+=b.v;b.a+=.1;cx.save();cx.translate(b.x+Math.sin(b.a)*30,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.fillRect(-9,-5,18,10);cx.restore()}
+    if(bits.length)raf=requestAnimationFrame(draw)})();
+}
+
+// navigation
+let cur=0,step=0,started=false;
+const lines=()=>[...slides[cur].querySelectorAll('.line')];
+function paint(){lines().forEach((l,i)=>{l.classList.toggle('show',i<step);l.classList.toggle('now',i===step-1)})}
+function go(i,full){
+  cur=i;const L=lines();step=full?L.length:0;
+  slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.classList.toggle('past',k<cur)});
+  paint();clearInterval(typing);cancelAnimationFrame(raf);cx.clearRect(0,0,1920,1080);
+  fx('swoosh');const a=slides[cur].dataset.art;if(a){fx(a);if(a==='code')typeCode();if(a==='party')confetti()}
+}
+function next(){if(!started)return;if(step<lines().length){step++;paint();fx('pop')}else if(cur<slides.length-1)go(cur+1)}
+function prev(){if(!started)return;if(step>0){step--;paint()}else if(cur>0)go(cur-1,true)}
+function toggleMusic(){musicOn=!musicOn;if(music)music.gain.value=musicOn?.16:0;$('#bm').classList.toggle('off',!musicOn)}
+function toggleSound(){soundOn=!soundOn;if(sfx)sfx.gain.value=soundOn?.6:0;$('#bs').classList.toggle('off',!soundOn)}
+function full(){const d=document;try{const p=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}}
+$('#go').onclick=e=>{e.stopPropagation();$('#start').style.display='none';started=true;init();go(0)};
+stage.onclick=next;
+[['#next',next],['#prev',prev],['#bm',toggleMusic],['#bs',toggleSound],['#bf',full]].forEach(([s,f])=>$(s).onclick=e=>{f();e.currentTarget.blur()});
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){if(!started)return;e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='m'||e.key==='M')toggleMusic();else if(e.key==='s'||e.key==='S')toggleSound();else if(e.key==='f'||e.key==='F')full();
+});
+</script>
+</body>
+</html>
